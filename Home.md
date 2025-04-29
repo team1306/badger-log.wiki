@@ -15,8 +15,6 @@ Annotation processing will ensure fields annotated with `@Entry`, any `Configura
 Badgerlog has many capabilities as a NetworkTables utility.
 
 ### Initial Setup
-Follow the instructions in [Installation](https://github.com/team1306/badger-log/wiki#installation) 
-
 There are 2 methods that need to be called at different points.
 
 `Dashboard.initialize` must be called on robot startup (Usually `Robot.robotInit`)  
