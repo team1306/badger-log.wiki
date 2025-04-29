@@ -16,7 +16,7 @@ Mappings can be created and registered automatically. This allows for user-defin
 Arbitrary configuration options can be created using `Configurable` and `ConfigHandler` classes. This allows for user-defined configuration options.
 
 * **Annotation validation**    
-An annotation processor is provided to ensure that all the requirements specified in [Annotation Requirements](TODO) are satisfied
+An annotation processor is provided to ensure that all the requirements specified in [Annotation Requirements](https://github.com/team1306/badger-log/wiki#annotation-requirements) are satisfied
 
 ***
 ## Statically provided methods
