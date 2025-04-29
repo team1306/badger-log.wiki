@@ -1,4 +1,5 @@
-# <img src="https://github.com/team1306/badger-log/blob/master/badgerlog-logo-standalone.png" alt="Badgerlog Logo" width=75> Welcome to the Badgerlog Wiki!
+<img src="https://github.com/team1306/badger-log/blob/master/badgerlog-logo-standalone.png" alt="drawing" width="20%"/>
+<br>
 Badgerlog is a modern, annotation-based NetworkTables utility.
 
 ## Getting Started
