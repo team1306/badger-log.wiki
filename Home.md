@@ -27,6 +27,9 @@ _Failure to run update periodically will result in NetworkTables entries not upd
 ### Basic Usage
 TODO
 
+### Annotation Requirements
+TODO
+
 ### Configuration Options
 See [Configuration](https://github.com/team1306/badger-log/wiki/Configuration)
 
