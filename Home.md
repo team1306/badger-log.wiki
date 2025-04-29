@@ -29,11 +29,17 @@ _Failure to run update periodically will result in NetworkTables entries not upd
 TODO
 
 ### Annotation Requirements
-TODO
+All fields annotated with `@Entry` or `@MappingType` must follow the following rules.
+* Must be non final
+* Must be static $$^1$$
+* Must have been statically initialized and non null $$^2$$
+
+$$^1$$ Fields must be static because they are effectively static regardless. If a field is "bound" to a NetworkTable entry, then all instances would be updated, whether it was static or not. Static fields explicitly state that they are not bound to a specific instance, which is why it is a requirement.
+
+$$^2$$ Fields must be initialized and non-null because Badgerlog needs the specific value on the field to be published to NetworkTables on startup. Null results in missing values and undefined behavior, which is why initialization is a requirement.
 
 ### Configuration Options
 See [Configuration](https://github.com/team1306/badger-log/wiki/Configuration)
-
 
 ## Documentation
 
