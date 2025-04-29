@@ -10,7 +10,7 @@ There are multiple steps in installation.
 1. Add a new vendor dependency to a robot project. `https://raw.githubusercontent.com/team1306/badger-log/master/vendordep.json`
 2. To enable annotation processing add `annotationProcessor 'com.github.team1306:badger-log:2025.1.4'` to `dependencies` in `build.gradle`
 
-Annotation processing will ensure fields annotated with `@Entry`, any `Configurable` annotation or `@MappingType` match the requirements specified in [Annotation Requirements](TODO) 
+Annotation processing will ensure fields annotated with `@Entry`, any `Configurable` annotation or `@MappingType` match the requirements specified in [Annotation Requirements](https://github.com/team1306/badger-log/wiki#annotation-requirements) 
 
 Badgerlog has many capabilities as a NetworkTables utility.
 
