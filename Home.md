@@ -30,6 +30,8 @@ Badgerlog operates mainly with the `@Entry` annotation combined with config anno
 
 To create a publisher, subscriber, or sendable, annotate a field with `@Entry`. The classpath scanning set up in `Dashboard.initialize` will scan for instances of this annotation and create an associated NetworkTables entry. 
 
+By default, Badgerlog uses a NetworkTables key of the field name, underneath a table with the class name. String equivalent to `[Class Name]/[Field Name]`
+
 **Publishers**   
 When a publisher is created then the associated NetworkTables entry will be automatically updated from the field value. Any field changes will reflect in NetworkTables immediately. 
 
