@@ -28,15 +28,15 @@ _Failure to run update periodically will result in NetworkTables entries not upd
 ### Basic Usage
 Badgerlog operates mainly with the `@Entry` annotation combined with config annotations. See [Instance Configuration](https://github.com/team1306/badger-log/wiki/Configuration#instance-configuration) for more.
 
-To create a publisher, subscribe, or sendable, annotate a field with `@Entry`. The classpath scanning set up in initialize will scan for instances of this annotation and create an associate NetworkTables entry. 
+To create a publisher, subscriber, or sendable, annotate a field with `@Entry`. The classpath scanning set up in `Dashboard.initialize` will scan for instances of this annotation and create an associated NetworkTables entry. 
 
 **Publishers**   
 When a publisher is created then the associated NetworkTables entry will be automatically updated from the field value. Any field changes will reflect in NetworkTables immediately. 
 
-**Subscribers**
+**Subscribers**    
 When a subscriber is created then the field will set its value from the associated NetworkTables entry. Any changes in NetworkTables updates the field with the new value.
 
-**Sendables**
+**Sendables**    
 When a sendable is created then the Sendable is registered with the `SendableRegistry` and updated from the definition. 
 
 
