@@ -26,7 +26,7 @@ _Failure to configure the Dashboard will result in no entries being created, as 
 _Failure to run update periodically will result in NetworkTables entries not updating_
 
 ### Basic Usage
-TODO
+Badgerlog operates mainly with the `@Entry` annotation combined with config annotations.
 
 ### Annotation Requirements
 All fields annotated with `@Entry` or `@MappingType` must follow the following rules.
