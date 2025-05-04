@@ -22,7 +22,7 @@ An annotation processor is provided to ensure that all the requirements specifie
 ## Statically provided methods
 
 * **Methods using NetworkTables entries**     
-`SmartDashboard`'s methods have their uses. `Dashboard` contains methods for both putting and getting values from NetworkTables. `putValue` and `getValue` behave similar to the SmartDashboard equivalent, but supports the generic type, mapping, and configuration system provided by Badgerlog. `putSendable` is also provided for an easy switch from `SmartDashboard`, but field annotations is the recommended method for publishing a `Sendable`.
+`SmartDashboard`'s methods have their uses. `Dashboard` contains methods for both putting and getting values from NetworkTables. `putValue` and `getValue` behave similar to the SmartDashboard equivalent, but supports the generic type, mapping, and configuration system provided by Badgerlog. `putSendable` is also provided for an easy switch from `SmartDashboard`, but field annotations are the recommended method for publishing a `Sendable`.
 
 * **NetworkTables buttons**   
 A `Trigger` instance bound to a NetworkTables boolean subscriber. This allows for scheduling of commands when a button is pressed on a dashboard.
