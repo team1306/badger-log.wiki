@@ -41,7 +41,7 @@ Annotating a field with any of these annotations overrides the default for the s
 _Uses a string for the key_
 
 **Struct Type**: The `@StructType` annotation changes how entries of fields with a type extending from `StructSerializable` are created.   
-_Uses the StructTypes enum_
+_Uses the StructTypes enum_   
 Current limitations:
 `StructTypes.STRUCT` cannot have a subscriber attached (limitation with NetworkTables). Elastic also doesn't display Structs correctly.
 
