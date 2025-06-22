@@ -47,7 +47,7 @@ Current limitations:
 
 **Unit Conversion**: The `@UnitConversion` annotation changes how entries with fields that have a convertible type are created.   
 _Uses a string as a required type to convert to._   
-This string must be the name specified by the unit's field. It can be either the singular or plural form of it. Capitalization does not matter. (Ex: "Inch" or "Inches" works, but "In" does not)   
+This string must be the name specified by the unit. It can be the name defined by the unit, the symbol of the unit, or the name of the field containing the unit. Capitalization does not matter (Ex: "Inches", "in", and "INCH" all work)
 
 _Has an optional string that specifies the id of the converter._   
 This string is used **only for mappings that have multiple units** inside of them. (See `TransformMappings` for examples)  
