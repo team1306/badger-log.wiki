@@ -33,13 +33,13 @@ To create a publisher, subscriber, or sendable, annotate a field with `@Entry`. 
 By default, Badgerlog uses a NetworkTables key of the field name, underneath a table with the class name. String equivalent to `[Class Name]/[Field Name]`
 
 **Publishers**   
-This type of entry will update the corresponding NetworkTables entry from the value on the field. (It publishes the field to NetworkTables)
+This type of entry will **update **the corresponding **NetworkTables **entry from the value on the field. (It publishes the field to NetworkTables)
 
 **Subscribers**    
-This type of entry will set the field value to the corresponding NetworkTables entry. (It gets the value from NetworkTables)
+This type of entry will **set **the **field value** to the corresponding NetworkTables entry. (It gets the value from NetworkTables)
 
 **Sendables**    
-This type of entry must be on a field with the type of `Sendable` and will call `Sendable.initSendable` continuously 
+This type of entry must be on a **field** with the type of **`Sendable`** and will call **`Sendable.initSendable`** continuously 
 
 
 ### Annotation Requirements
