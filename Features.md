@@ -1,5 +1,4 @@
-BadgerLog has a lot of features, some of them are more nuanced than others. This page details all the features and how
-to use them.
+BadgerLog has a lot of features, some of them are more nuanced than others. This page details all the features and what they do. See [Usage](https://github.com/team1306/badger-log/wiki/Usage) for how to use them.
 
 ### Contents
 * General Features
