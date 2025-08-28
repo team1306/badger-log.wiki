@@ -8,11 +8,14 @@ to use them.
 * Configuration Features
 
 ## General
-Methods providing annotation like support  
 Support for all WPILib types, and most types (not protobufs)  
 Enum Selector  
 Trigger bound to boolean  
 Unit conversion
+
+## Dashboard Methods
+Methods providing annotation like support
+All documented and explained, with warnings
 
 ## Annotation
 Configuration system  
@@ -23,6 +26,11 @@ How instances work
 ## Struct
 Auto struct generation  
 Struct publishing options
+
+## Wrappers
+What normal value types do
+What subtable is
+What struct value types do
 
 ## Configuration
 Confighandler for custom annotation support
