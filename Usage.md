@@ -86,7 +86,7 @@ both publisher and subscriber options.
 
 This can be used with only the `Sendable` (or subclasses of it) field type.
 
-## Advanced Usage
+## Entry Configuration
 
 BadgerLog allows for a high level of customization of each entry. This is done also through annotations, but are always
 optional and have a global default if missing.
