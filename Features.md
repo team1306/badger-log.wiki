@@ -1,5 +1,8 @@
 BadgerLog has a lot of features, some of them are more nuanced than others. This page details all the features and what they do. See [Usage](https://github.com/team1306/badger-log/wiki/Usage) for how to use them.
 
+# TODO, PROBABLY NOT NEEDED. REMOVE
+
+
 ### Contents
 * General Features
 * Annotation Specific Features
@@ -26,10 +29,6 @@ How instances work
 Auto struct generation  
 Struct publishing options
 
-## Wrappers
-What normal value types do
-What subtable is
-What struct value types do
 
 ## Configuration
 Confighandler for custom annotation support

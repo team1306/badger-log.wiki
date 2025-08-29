@@ -10,3 +10,10 @@ The type of struct entries for NetworkTables. This setting will be used if no in
 **Default**: `SUB_TABLE`
 
 ## Instance Configuration 
+TODO
+
+
+
+
+Confighandler for custom annotation support
+Mappings for any type however you want it

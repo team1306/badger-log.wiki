@@ -8,11 +8,22 @@ This page goes into more detail on how to use BadgerLog
     * Subscriber
     * Sendable
 * Entry Configuration
-    * `@Key` annotation
-    * `@StructType` annotation
-    * `@UnitConversion` annotation
-    * `@AutoGenerateStruct` annotation
+    * `@Key`
+    * `@StructType`
+    * `@UnitConversion`
+    * `@AutoGenerateStruct`
 * `Dashboard` methods
+    * `putValue`
+    * `getValue`
+    * `putSendable`
+    * `createSelectorFromEnum`
+    * `createNetworkTablesButton`
+    * `removeNetworkTablesEntry`
+* Wrappers
+    * Value
+    * Struct Value
+    * Subtable
+    * Sendable
 * Common Issues
 
 ## Basic Usage
@@ -26,6 +37,8 @@ functionality. Annotations are the preferred method of using BadgerLog.
 * Fields can not be final
 * Fields can have any access modifier (public, private, protected)
 * Fields may be either instance, or static fields
+* `Dashboard.update` must be called in a periodic method. (usually `Robot.robotPeriodic`)
+* `Dashboard.configure` may be called on startup. (Usually `Robot.robotInit`)
 
 Given this, it is relatively easy to start creating entries.
 
@@ -34,6 +47,7 @@ The base annotation needed to mark a field to have an entry created is the `@Ent
 Example base usage
 
 ```java
+
 @Entry(EntryType.PUBLISHER)
 public int basicInteger = 1;
 ```
@@ -88,6 +102,7 @@ Changes: Key on NetworkTables
 Usage Example
 
 ```java
+
 @Entry(EntryType.SUBSCRIBER)
 @Key("Auto/AutoWaitTime")
 public double waitTime = 0;
@@ -104,6 +119,7 @@ It is in the format of `{Field Name}`.
 Usage Example
 
 ```java
+
 @Entry(EntryType.SUBSCRIBER)
 @Key("Modules/{descriptor}/Module P")
 public double moduleP = 0;
@@ -125,7 +141,7 @@ The `{Field Name}` must match the field name exactly as defined in the class.
 ### `@StructType`
 
 The `@StructType` annotation allows for customization of how a `Struct` type entry is created.
-See [Wrappers](https://github.com/team1306/badger-log/wiki/Features#Wrappers) for an explanation of each type.
+See [Wrappers](https://github.com/team1306/badger-log/wiki/Usage#Wrappers) for an explanation of each type.
 
 Parameters: `StructType` - the type of struct entry to use   
 Changes: How a struct entry is created
@@ -133,6 +149,7 @@ Changes: How a struct entry is created
 Usage Example
 
 ```java
+
 @Entry(EntryType.PUBLISHER)
 @Struct(StructType.STRUCT)
 public Rotation2d rotation2d = Rotation2d.fromDegrees(1306);
@@ -147,13 +164,15 @@ publishing.
 
 The `@UnitConversion` annotation allows units to be converted to a different form of the same unit.
 
-Parameters: 
+Parameters:
+
 * `String` - the unit to convert to
 * `String converterId` - (Optional) the id of the converter to use with a mapping. Defaults empty
 
 Usage Example
 
 ```java
+
 @Entry(EntryType.PUBLISHER)
 @UnitConversion("meters")
 public Distance height = Inches.of(10);
@@ -174,11 +193,12 @@ The `@UnitConversion` annotation also allows for itself to be placed multiple ti
 to use for a more complicated mapping. Examples include `Pose2d`, `Pose3d`, `Twist2d`, and `Twist3d`.
 
 The `converterId` is always `translation` for distance types and `rotation` for rotation types. It is only ever used
-when there are more than one unit to convert at a time. 
+when there are more than one unit to convert at a time.
 
 Usage Example
 
 ```java
+
 @Entry(EntryType.SUBSCRIBER)
 @UnitConversion(value = "in", converterId = "translation")
 @UnitConversion(value = "radian", converterId = "rotation")
@@ -188,6 +208,7 @@ public Pose2d robotPose = Pose2d.kZero;
 This converts any distance to inches and any rotation to radians in the `Pose2d`
 
 ### `@AutoGenerateStruct`
+
 The `@AutoGenerateStruct` annotation allows a struct to be generated from a `record` or `enum` class.
 It is used as a marker for BadgerLog to use the generated struct instead of a mapping.
 
@@ -195,32 +216,156 @@ Parameters: `boolean` (Optional) whether to generate the struct or not. Defaults
 Changes: Marks the field to have a struct auto generated for it
 
 Usage Example
+
 ```java
+
 @Entry(EntryType.SUBSCRIBER)
 @AutoGenerateStruct
 public CustomRecord record = new CustomRecord("value", 3);
 
-public record CustomRecord(String value, int count){}
+public record CustomRecord(String value, int count) {
+}
 ```
 
 This will automatically generate a struct for this, allowing it to be used with BadgerLog's struct publishing options.
 
 ## `Dashboard` Methods
 
+BadgerLog provides a bunch of utility methods to allow for some unique interactions with NetworkTables.
+
+### `putValue` methods
+
+The `putValue` method acts similarly to the `EntryType.PUBLISHER` for annotations. The only difference is that it
+doesn't automatically generate the configuration from annotations. Useful for one time logging of specific fields,
+but not recommended.
+
+Usage Example
+
+```java
+public void execute() {
+    Dashboard.putValue("MoveArmCommand/Current Draw", /* the current draw */);
+    Dashboard.putValue("MoveArmCommand/Arm Angle", /* the current angle */,
+            new Configuration().withConverter("", UnitConversion.createConverter("degrees")));
+}
+```
+
+### `getValue` methods
+
+The `getValue` method acts similarly to the `EntryType.SUBSCRIBER` for annotations. The only difference is that it
+doesn't automatically generate the configuration from annotations. Useful for one time retrieving of specific keys,
+but not recommended.
+
+Usage Example
+
+```java
+public void periodic() {
+    int kG = Dashboard.getValue("Arm/kG", /* the initial value */);
+    int targetRotation = Dashboard.getValue("Arm/Target Rotation", /* initial rotation */,
+            new Configuration().withStructType(StructType.SUBTABLE));
+}
+```
+
+### `putSendable` method
+
+The `putSendable` method acts similarly to the `EntryType.SENDABLE` for annotations. There is almost no difference in
+its use, except that it allows for publishing a `Sendable` within a method. `putSendable` may be called as many times as
+desired with the same key. It will close and override the previous entry.
+
+Usage Example
+
+```java
+public void updateOdometry() {
+    Field2d field2d = new Field2d();
+    field2d.setRobotPose(/* pose data */);
+
+    Dashboard.putSendable("Field2d", field2d);
+}
+```
+
+### `createSelectorFromEnum` methods
+
+The `createSelectorFromEnum` method allows an enum's constants to be published as a `SendableChooser`. It takes the name
+of each constant, and publishes it as a string.
+
+By default, it will use the first constant defined in the `Enum` class, but can be specified with the method
+overload.
+
+```java
+public Robot() {
+    Dashboard.createSelectorFromEnum("Robot/RobotModeSelector", RobotMode.class, RobotMode.AUTOMATIC,
+            (value) -> /* on changed */
+    );
+}
+
+public enum RobotMode {
+    MANUAL,
+    AUTOMATIC,
+    DISABLED
+}
+```
+
+### `createNetworkTablesButton` methods
+
+The `createNetworkTablesButton` method allows a `Trigger` to be bound to a boolean on NetworkTables. The
+`createAutoResettingButton` is similar, but resets back to false after being true for 0.25 seconds.
+
+A special requirement of both methods: **it cannot be called more than once with the same key**
+
+```java
+public Autos() {
+    Dashboard.createNetworkTablesButton("Auto/IgnoreWaitTime", CommandScheduler.getInstance().getDefaultButtonLoop())
+            .onTrue(/* some command */);
+
+    Dashboard.createAutoResettingButton("Auto/ResetOdometry", CommandScheduler.getInstance().getDefaultButtonLoop())
+            .onTrue(/* some command */);
+}
+```
+
+### `removeNetworkTablesEntry` method
+
+The `removeNetworkTablesEntry` method allows for the unpublishing of an entry. It removes the entry completely from
+updating and NetworkTables.
+
+## Wrappers
+
+BadgerLog contains wrappers around NetworkTables entries to enable more customization and features.
+
+### Normal Value
+
+Defined by `ValueEntry`. Enables the use of the mapping system, allows the conversion of any type into a valid
+NetworkTables type.
+
+### Struct Value
+
+Defined by `StructValueEntry`. Publishes the struct as is, using the NetworkTables struct implementation.
+
+Does not work with [Elastic](https://docs.wpilib.org/en/stable/docs/software/dashboards/elastic.html) (Support for
+structs doesn't exist).
+
+### Subtable
+
+Defined by `SubtableEntry`. Generates every entry needed to create a struct-like view. Creates relative tables for each
+field defined in the struct.
+
+### Sendable
+Defined by `SendableEntry`. Registers the `Sendable` with the `SendableRegistry` and updates it.
+
+
 ## Common Issues
 
-Entries not appearing on NetworkTables:
-Invalidated
-Key specified wrong
-Final field
-Null field
-Struct generated wrong
-Invalid schema
+* Entries not appearing on NetworkTables:
+* Invalidated
+* Key specified wrong
+* Final field
+* Null field
+* Struct generated wrong
+* Invalid schema
+* Enum has invalid schema when autogenerated and using subtable publishing
 
-Converter has default id when specified and multiple of them
-Converter has invalid unit type
-Converter has wrong id
-Record references itself
-Mapping doesn't exist for a type
+* Converter has default id when specified and multiple of them
+* Converter has invalid unit type
+* Converter has wrong id
+* Record references itself
+* Mapping doesn't exist for a type
 
-Struct value doesn't let subscribing
+* Struct value doesn't let subscribing
