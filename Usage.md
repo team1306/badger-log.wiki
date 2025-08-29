@@ -27,6 +27,7 @@ This page goes into more detail on how to use BadgerLog
 * [Common Issues](https://github.com/team1306/badger-log/wiki/Usage#common-issues)
 
 <hr>
+<br>
 
 ## Basic Usage
 
