@@ -26,6 +26,8 @@ This page goes into more detail on how to use BadgerLog
     * Sendable
 * [Common Issues](https://github.com/team1306/badger-log/wiki/Usage#common-issues)
 
+<hr>
+
 ## Basic Usage
 
 BadgerLog is designed to use annotations to generate custom NetworkTables wrappers that support some additional
@@ -59,6 +61,9 @@ be `ArmSubsystem/basicInteger`
 The `/` in the key for NetworkTables specifies that it should use the table within the BadgerLog table named
 `ArmSubsystem` and the entry named `basicInteger`.
 
+<hr>
+<br>
+
 ## Types of Entries
 
 There are 3 options to generate entries for NetworkTables. **Publishers**, **Subscribers**, and **Sendables**. They all
@@ -85,6 +90,9 @@ Sendable entries use the defined `Sendable.init` method to create associated ent
 both publisher and subscriber options.
 
 This can be used with only the `Sendable` (or subclasses of it) field type.
+
+<hr>
+<br>
 
 ## Entry Configuration
 
@@ -222,6 +230,9 @@ public record CustomRecord(String value, int count) {
 
 This will automatically generate a struct for this, allowing it to be used with BadgerLog's struct publishing options.
 
+<hr>
+<br>
+
 ## `Dashboard` Methods
 
 BadgerLog provides a bunch of utility methods to allow for some unique interactions with NetworkTables.
@@ -319,6 +330,9 @@ public Autos() {
 The `removeNetworkTablesEntry` method allows for the unpublishing of an entry. It removes the entry completely from
 updating and NetworkTables.
 
+<hr>
+<br>
+
 ## Wrappers
 
 BadgerLog contains wrappers around NetworkTables entries to enable more customization and features.
@@ -343,6 +357,9 @@ field defined in the struct.
 ### Sendable
 
 Defined by `SendableEntry`. Registers the `Sendable` with the `SendableRegistry` and updates it.
+
+<hr>
+<br>
 
 ## Common Issues
 
