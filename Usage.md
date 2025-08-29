@@ -2,29 +2,29 @@ This page goes into more detail on how to use BadgerLog
 
 ### Contents
 
-* Basic Usage
-* Types of Entries
+* [Basic Usage](https://github.com/team1306/badger-log/wiki/Usage#basic-usage)
+* [Types of Entries](https://github.com/team1306/badger-log/wiki/Usage#types-of-entries)
     * Publisher
     * Subscriber
     * Sendable
-* Entry Configuration
+* [Entry Configuration](https://github.com/team1306/badger-log/wiki/Usage#entry-configuration)
     * `@Key`
     * `@StructType`
     * `@UnitConversion`
     * `@AutoGenerateStruct`
-* `Dashboard` methods
+* [`Dashboard` methods](https://github.com/team1306/badger-log/wiki/Usage#dashboard-methods)
     * `putValue`
     * `getValue`
     * `putSendable`
     * `createSelectorFromEnum`
     * `createNetworkTablesButton`
     * `removeNetworkTablesEntry`
-* Wrappers
+* [Wrappers](https://github.com/team1306/badger-log/wiki/Usage#wrappers)
     * Value
     * Struct Value
     * Subtable
     * Sendable
-* Common Issues
+* [Common Issues](https://github.com/team1306/badger-log/wiki/Usage#common-issues)
 
 ## Basic Usage
 
@@ -350,7 +350,7 @@ Defined by `SendableEntry`. Registers the `Sendable` with the `SendableRegistry`
 
 Likely is a cause of some other issue, check the warnings in the console.
 
-### Invalidated
+### Configuration Invalidated
 
 The configuration was invalidated. Caused by some other issue.
 
@@ -397,6 +397,6 @@ Recursive records are not supported.
 
 The type doesn't have an associated mapping with it. Either change the type, or create a mapping for it.
 
-### Struct value doesn't let subscribing
+### Struct value type doesn't allow subscribing
 
 Known issue with the `STRUCT` type. Switch to the `SUB_TABLE` type for it to work.
