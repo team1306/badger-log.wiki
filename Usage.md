@@ -273,14 +273,14 @@ public void periodic() {
 ### `putSendable` method
 
 The `putSendable` method acts similarly to the `EntryType.SENDABLE` for annotations. There is almost no difference in
-its use, except that it allows for publishing a `Sendable` within a method. `putSendable` may be called as many times as
-desired with the same key. It will close and override the previous entry.
+its use, except that it allows for publishing a `Sendable` within a method. `putSendable` should not be called for the same key twice.
 
 Usage Example
 
 ```java
-public void updateOdometry() {
-    Field2d field2d = new Field2d();
+private Field2d field2d = new Field2d();
+
+public void initializeOdometry() {
     field2d.setRobotPose(/* pose data */);
 
     Dashboard.putSendable("Field2d", field2d);
