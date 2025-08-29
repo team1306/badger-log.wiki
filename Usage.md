@@ -418,3 +418,17 @@ The type doesn't have an associated mapping with it. Either change the type, or 
 ### Struct value type doesn't allow subscribing
 
 Known issue with the `STRUCT` type. Switch to the `SUB_TABLE` type for it to work.
+
+### Class cannot be cast to a specific type
+
+Make sure the type of the field/method value matches the type you want. 
+
+Common mistake
+```java
+// wrong (long type)
+double value = Dashboard.getValue("key", 0);
+
+// correct (double type)
+double value = Dashboard.getValue("key", 0.0);
+double value = Dashboard.getValue("key", 0D);
+```
