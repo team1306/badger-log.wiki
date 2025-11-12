@@ -26,8 +26,8 @@ There are a few steps when installing the BadgerLog vendordep
     dependencies {
         //... Any other dependencies
         implementation 'org.aspectj:aspectjrt:1.9.24'
-        aspect 'com.github.team1306:badger-log:2025.4'
-        annotationProcessor 'com.github.team1306:badger-log:2025.4'
+        aspect 'com.github.team1306:badger-log:2025.4.1'
+        annotationProcessor 'com.github.team1306:badger-log:2025.4.1'
     }
     ```
 
