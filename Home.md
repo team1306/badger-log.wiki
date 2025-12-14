@@ -8,9 +8,9 @@ BadgerLog is an annotation-based NetworkTables wrapper that contains features th
 There are a few steps when installing the BadgerLog vendordep
 
 1. Add a new (online) vendor dependency in VS Code.
-   ```
-   https://raw.githubusercontent.com/team1306/badger-log/master/vendordep.json
-   ```
+    ```
+    https://raw.githubusercontent.com/team1306/badger-log/master/vendordep.json
+    ```
 2. Add the following to the end of the plugins block in `build.gradle`
 
     ``` java
@@ -27,6 +27,7 @@ There are a few steps when installing the BadgerLog vendordep
         //... Any other dependencies
         implementation 'org.aspectj:aspectjrt:1.9.24'
         aspect 'com.github.team1306:badger-log:2025.4.2'
+        annotationProcessor 'com.github.team1306:badger-log:2025.4.2'
     }
     ```
 
