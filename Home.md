@@ -8,7 +8,9 @@ BadgerLog is an annotation-based NetworkTables wrapper that contains features th
 There are a few steps when installing the BadgerLog vendordep
 
 1. Add a new (online) vendor dependency in VS Code.
-   `https://raw.githubusercontent.com/team1306/badger-log/master/vendordep.json`
+   ```
+   https://raw.githubusercontent.com/team1306/badger-log/master/vendordep.json
+   ```
 2. Add the following to the end of the plugins block in `build.gradle`
 
     ``` java
@@ -24,16 +26,13 @@ There are a few steps when installing the BadgerLog vendordep
     dependencies {
         //... Any other dependencies
         implementation 'org.aspectj:aspectjrt:1.9.24'
-        aspect 'com.github.team1306:badger-log:2025.3'
+        aspect 'com.github.team1306:badger-log:2025.4.2'
     }
     ```
 
 ## Initial Setup
 
-`Dashboard.configure` can be called on robot startup (Usually `Robot.robotInit`) to change the default publishing
-options. See [Configuration](https://github.com/team1306/badger-log/wiki/Configuration#global-configuration) for more
-
-`Dashboard.update` must be called periodically (Usually `Robot.robotPeriodic`) for NetworkTables values to update.
+`Dashboard.update` must be called periodically (Usually `Robot.robotPeriodic`) for NetworkTables values to update and events to trigger.
 
 ## Basic Usage
 
@@ -43,3 +42,5 @@ achieve this.
 Fields can be annotated with `@Entry` to create an associated NetworkTables entry.
 
 This is detailed more in [Usage](https://github.com/team1306/badger-log/wiki/Usage)
+
+BadgerLog also supports NetworkTables events. This is detailed extensively in [Events](https://github.com/team1306/badger-log/wiki/Events)

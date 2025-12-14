@@ -1,18 +1,4 @@
-## Global Configuration
-
-_Configured once on startup if wanted_
-
-Call `Dashboard.configure` in `Robot.robotInit` if desired.
-
-Global configuration is done with `DashboardConfig`.
-
-There is only 1 option currently for configuring the default publishing of BadgerLog.
-
-**Struct options**  
-The type of struct entries for NetworkTables. This setting will be used if no instance configuration is present.  
-**Default**: `SUB_TABLE`
-
-## Custom Configuration
+# Custom Configuration
 
 There are 2 different ways of configuring specific aspects of BadgerLog.
 
