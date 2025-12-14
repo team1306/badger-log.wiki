@@ -33,7 +33,7 @@ There are a few steps when installing the BadgerLog vendordep
 
 ## Initial Setup
 
-`Dashboard.update` must be called periodically (Usually `Robot.robotPeriodic`) for NetworkTables values to update and events to trigger.
+`BadgerLog.update` must be called periodically (Usually `Robot.robotPeriodic`) for NetworkTables values to update and events to trigger.
 
 ## Basic Usage
 
