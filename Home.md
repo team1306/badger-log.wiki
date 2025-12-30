@@ -30,6 +30,15 @@ There are a few steps when installing the BadgerLog vendordep
         annotationProcessor 'com.github.team1306:badger-log:2025.4.2'
     }
     ```
+4. For simulation there are two options. The default WPILib simulation will not work correctly
+   1. Running the `simulate java` gradle task. This will not start debugging
+      ```
+      ./gradlew simulateJava
+      ```
+   2. Install the `Gradle For Java` VSCode extension. This will start with debugging
+      
+      * To open simulation, you need to open the Gradle side menu and find the `simulateJavaRelease` or `simulateJavaDebug` Gradle task.
+
 
 ## Initial Setup
 
