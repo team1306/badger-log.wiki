@@ -10,7 +10,7 @@
     * `@StructType`
     * `@UnitConversion`
     * `@AutoGenerateStruct`
-* [`Dashboard` methods](https://github.com/team1306/badger-log/wiki/Usage#dashboard-methods)
+* [`BadgerLog` methods](https://github.com/team1306/badger-log/wiki/Usage#badgerlog-methods)
     * `putValue`
     * `getValue`
     * `putSendable`
@@ -37,7 +37,7 @@ functionality. Annotations are the preferred method of using BadgerLog.
 * Fields can not be final
 * Fields can have any access modifier (public, private, protected)
 * Fields may be either instance, or static fields
-* `Dashboard.update` must be called in a periodic method. (usually `Robot.robotPeriodic`)
+* `BadgerLog.update` must be called in a periodic method. (usually `Robot.robotPeriodic`)
 
 Given this, it is relatively easy to start creating entries.
 
@@ -268,7 +268,7 @@ This will automatically generate a struct for this, allowing it to be used with 
 <hr>
 <br>
 
-# `Dashboard` Methods
+# `BadgerLog` Methods
 
 BadgerLog provides a bunch of utility methods to allow for some unique interactions with NetworkTables.
 
@@ -282,8 +282,8 @@ Usage Example
 
 ```java
 public void execute() {
-    Dashboard.putValue("MoveArmCommand/Current Draw", /* the current draw */);
-    Dashboard.putValue("MoveArmCommand/Arm Angle", /* the current angle */,
+    BadgerLog.putValue("MoveArmCommand/Current Draw", /* the current draw */);
+    BadgerLog.putValue("MoveArmCommand/Arm Angle", /* the current angle */,
             new Configuration().withConverter("", UnitConversion.createConverter("degrees")));
 }
 ```
@@ -298,8 +298,8 @@ Usage Example
 
 ```java
 public void periodic() {
-    int kG = Dashboard.getValue("Arm/kG", /* the initial value */);
-    int targetRotation = Dashboard.getValue("Arm/Target Rotation", /* initial rotation */,
+    int kG = BadgerLog.getValue("Arm/kG", /* the initial value */);
+    int targetRotation = BadgerLog.getValue("Arm/Target Rotation", /* initial rotation */,
             new Configuration().withStructType(StructType.SUBTABLE));
 }
 ```
@@ -317,7 +317,7 @@ private Field2d field2d = new Field2d();
 public void initializeOdometry() {
     field2d.setRobotPose(/* pose data */);
 
-    Dashboard.putSendable("Field2d", field2d);
+    BadgerLog.putSendable("Field2d", field2d);
 }
 ```
 
@@ -331,7 +331,7 @@ overload.
 
 ```java
 public Robot() {
-    Dashboard.createSelectorFromEnum("Robot/RobotModeSelector", RobotMode.class, RobotMode.AUTOMATIC,
+    BadgerLog.createSelectorFromEnum("Robot/RobotModeSelector", RobotMode.class, RobotMode.AUTOMATIC,
             (value) -> /* on changed */
     );
 }
@@ -352,10 +352,10 @@ A special requirement of both methods: **it cannot be called more than once with
 
 ```java
 public Autos() {
-    Dashboard.createNetworkTablesButton("Auto/IgnoreWaitTime", CommandScheduler.getInstance().getDefaultButtonLoop())
+    BadgerLog.createNetworkTablesButton("Auto/IgnoreWaitTime", CommandScheduler.getInstance().getDefaultButtonLoop())
             .onTrue(/* some command */);
 
-    Dashboard.createAutoResettingButton("Auto/ResetOdometry", CommandScheduler.getInstance().getDefaultButtonLoop())
+    BadgerLog.createAutoResettingButton("Auto/ResetOdometry", CommandScheduler.getInstance().getDefaultButtonLoop())
             .onTrue(/* some command */);
 }
 ```
@@ -460,9 +460,9 @@ Make sure the type of the field/method value matches the type you want.
 Common mistake
 ```java
 // wrong (long type)
-double value = Dashboard.getValue("key", 0);
+double value = BadgerLog.getValue("key", 0);
 
 // correct (double type)
-double value = Dashboard.getValue("key", 0.0);
-double value = Dashboard.getValue("key", 0D);
+double value = BadgerLog.getValue("key", 0.0);
+double value = BadgerLog.getValue("key", 0D);
 ```
