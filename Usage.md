@@ -199,6 +199,8 @@ The `{Field Name}` must match the field name exactly as defined in the class.
 
 ---
 ## `@StructType`
+Structs are a NetworkTables format for publishing structured data. 
+
 
 The `@StructType` annotation allows for customization of how a `Struct` type entry is created.
 See [Wrappers](https://github.com/team1306/badger-log/wiki/Usage#Wrappers) for an explanation of each type.
