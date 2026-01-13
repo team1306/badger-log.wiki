@@ -58,6 +58,23 @@ be `ArmSubsystem/basicInteger`
 The `/` in the key for NetworkTables specifies that it should use the table within the BadgerLog table named
 `ArmSubsystem` and the entry named `basicInteger`.
 
+It is also possible to annotate a publisher method with the following requirements.
+* The method returns a valid type
+* The method has no parameters
+
+Example
+
+```java
+@Entry(EntryType.PUBLISHER)
+public int getSensorReading(){
+    return 1; // the sensor value
+}
+```
+
+This has the same key generation as the field annotation. 
+
+In this example, the publisher method is called every update loop and then the value is published to NetworkTables. 
+
 <hr>
 
 # Types of Entries
@@ -95,6 +112,11 @@ This can be used with only the `Sendable` (or subclasses of it) field type.
 BadgerLog allows for a high level of customization of each entry. This is done also through annotations, but are always
 optional and have a global default if missing.
 ---
+Every (except `@Key`) annotation can be placed at the class or field level. The class level creates a 'default' configuration for the class. Field level annotations take priority over class level ones for configuration. 
+
+(@Key may not be used at the class level because it results in duplicate NetworkTables entries)
+
+
 ## `@Key`
 
 The `@Key` annotation allows for customization of the key used on NetworkTables.
